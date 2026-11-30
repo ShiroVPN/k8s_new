@@ -86,6 +86,7 @@ links:
   agreement: https://telegra.ph/Polzovatelskoe-soglashenie-04-01-19
   amnezia_download_url: https://amnezia.org/ru/downloads
   invite_share_url: https://t.me/share/url
+  how_to_install_vpn_apps_help_url: https://telegra.ph/hello-11-30-209
 
 texts:
   no_account: |-
@@ -344,7 +345,7 @@ buttons:
   connect: "📲 Подключиться"
   buy: "✅ Купить за {cost}"
   download_app: "⬇️ Скачать AmneziaVPN"
-  install_app: "⬇️ Как установить приложение"
+  how_to_install_vpn_apps_help: "⬇️ Как установить приложение"
   open_app: "📱 Открыть приложение"
   privacy_policy: "🔒 Политика конфиденциальности"
   user_agreement: "📄 Пользовательское соглашение"
