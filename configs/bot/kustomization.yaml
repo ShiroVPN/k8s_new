@@ -4,5 +4,25 @@ configMapGenerator:
   - name: bot-config
     files:
       - config.yaml=bot_config.yaml
+  - name: bot-menu-images-1
+    files:
+      - assets/add_to_balance.jpg
+      - assets/push_payment.jpg
+      - assets/select_active_subscription.jpg
+    options:
+      annotations:
+        argocd.argoproj.io/sync-options: ServerSideApply=true
+  - name: bot-menu-images-2
+    files:
+      - assets/select_new_subscription.jpg
+      - assets/account_created.jpg
+      - assets/main_menu.jpg
+      - assets/start.jpg
+      - assets/topup_ok.jpg
+      - assets/sub_added.jpg
+      - assets/about.jpg
+    options:
+      annotations:
+        argocd.argoproj.io/sync-options: ServerSideApply=true
 generatorOptions:
   disableNameSuffixHash: true

@@ -1,6 +1,6 @@
 main_api_wait_result_timeout: 30
 
-images_path: assets
+images_path: /assets
 
 topup:
   min_amount: 10

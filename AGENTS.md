@@ -108,6 +108,19 @@ and exit on a bad value.
 - Deleting an Application with the finalizer prunes its resources. The PVCs go
   with it.
 
+## Bot menu images
+
+- `configs/bot/assets/` holds the bot menu images. The bot, the notify worker
+  and the webapp mount them at `/assets`; `images_path` in the bot config
+  points there.
+- A ConfigMap holds at most 1 MiB of data. The images split into
+  `bot-menu-images-1` and `bot-menu-images-2`, each under that limit. A
+  projected volume joins them into one directory. Add a new image to the group
+  that stays under 1 MiB, or start a third group.
+- Both groups carry `argocd.argoproj.io/sync-options: ServerSideApply=true`.
+  Client-side apply copies the object into an annotation, and an annotation
+  holds at most 256 KiB, so a large image fails the sync.
+
 ## Workarounds on the remote node
 
 These exist because of the host, not because of a manifest mistake. Remove them

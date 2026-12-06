@@ -48,6 +48,9 @@ spec:
           volumeMounts:
             - name: bot-config
               mountPath: /config
+            - name: bot-menu-images
+              mountPath: /assets
+              readOnly: true
           resources:
             requests:
               cpu: 50m
@@ -56,3 +59,10 @@ spec:
         - name: bot-config
           configMap:
             name: bot-config
+        - name: bot-menu-images
+          projected:
+            sources:
+              - configMap:
+                  name: bot-menu-images-1
+              - configMap:
+                  name: bot-menu-images-2
