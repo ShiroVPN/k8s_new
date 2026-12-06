@@ -187,12 +187,13 @@ texts:
     Готово! Нажмите «Подключиться» в приложении 🚀
   howto_xui: |-
     📲 <b>Подключение</b>
-    🟢 VPN оплачен {paid_until}
+    🟢 VPN оплачен {subscription_expires_at}
 
     <b>1.</b> Установите <b>Happ</b>. Если не работает — <b>Incy</b>.
     <b>2.</b> Скопируйте ссылку-подписку и добавьте её в приложение. Или отсканируйте QR-код.
+    🔗 <b>Ссылка-подписка</b>
+    <code>{subscription_url}</code>
     <b>3.</b> Включите VPN в приложении.
-  subscription_link: "🔗 <b>Ссылка-подписка</b>\n<code>{subscription_url}</code>"
   awg_config_caption: "📄 <b>Конфиг для AmneziaVPN</b>\nЕсли Happ и Incy не работают, откройте этот файл в приложении AmneziaVPN."
   wireguard_config_caption: "📄 <b>Конфиг для импорта в AmneziaVPN</b>"
   wireguard_config_caption_full: |-
@@ -341,7 +342,6 @@ buttons:
   buy: "✅ Купить за {cost}"
   download_app: "⬇️ Скачать AmneziaVPN"
   how_to_install_vpn_apps_help: "⬇️ Как установить приложение"
-  copy_link: "📋 Скопировать ссылку"
   open_app: "📱 Открыть приложение"
   privacy_policy: "🔒 Политика конфиденциальности"
   user_agreement: "📄 Пользовательское соглашение"
