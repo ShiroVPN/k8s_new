@@ -108,6 +108,14 @@ and exit on a bad value.
 - Deleting an Application with the finalizer prunes its resources. The PVCs go
   with it.
 
+## Bot menu images
+
+- The bot menu images ship in the shiro image at `/worker/assets/`. The bot
+  config keeps `images_path: assets`, a path relative to the image's
+  `WORKDIR`.
+- Do not move them to a ConfigMap. They weigh 1.6 MiB, a ConfigMap holds at
+  most 1 MiB, and the file names are part of the shiro code.
+
 ## Workarounds on the remote node
 
 These exist because of the host, not because of a manifest mistake. Remove them
