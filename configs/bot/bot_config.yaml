@@ -189,12 +189,11 @@ texts:
     📲 <b>Подключение</b>
     🟢 VPN оплачен {subscription_expires_at}
 
-    <b>1.</b> Установите <b>Happ</b>. Если не работает — <b>Incy</b>.
-    <b>2.</b> Скопируйте ссылку-подписку и добавьте её в приложение. Или отсканируйте QR-код.
-    🔗 <b>Ссылка-подписка</b>
+    <b>1.</b> Установите <b>Happ</b> или <b>Incy</b>.
+    <b>2.</b> Скопируйте ссылку и добавьте её в приложение:
     <code>{subscription_url}</code>
-    <b>3.</b> Включите VPN в приложении.
-  awg_config_caption: "📄 <b>Конфиг для AmneziaVPN</b>\nЕсли Happ и Incy не работают, откройте этот файл в приложении AmneziaVPN."
+    <b>3.</b> Включите VPN.
+  awg_config_caption: "📄 Файл для <b>AmneziaVPN</b> — если Happ и Incy не работают."
   wireguard_config_caption: "📄 <b>Конфиг для импорта в AmneziaVPN</b>"
   wireguard_config_caption_full: |-
     📄 <b>Конфиг для импорта в AmneziaVPN</b>
