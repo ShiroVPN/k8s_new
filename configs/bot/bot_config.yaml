@@ -190,9 +190,11 @@ texts:
     🟢 VPN оплачен {subscription_expires_at}
 
     <b>1.</b> Установите <b>Happ</b> или <b>Incy</b>.
-    <b>2.</b> Скопируйте ссылку и добавьте её в приложение:
-    <code>{subscription_url}</code>
+    <b>2.</b> Нажмите кнопку «Открыть в …» ниже.
     <b>3.</b> Включите VPN.
+
+    Не открывается — скопируйте ссылку в приложение:
+    <code>{subscription_url}</code>
   awg_config_caption: "📄 Файл для <b>AmneziaVPN</b> — если Happ и Incy не работают."
   wireguard_config_caption: "📄 <b>Конфиг для импорта в AmneziaVPN</b>"
   wireguard_config_caption_full: |-
@@ -342,6 +344,9 @@ buttons:
   download_app: "⬇️ Скачать AmneziaVPN"
   how_to_install_vpn_apps_help: "⬇️ Как установить приложение"
   open_app: "📱 Открыть приложение"
+  open_in_happ: "🚀 Открыть в Happ"
+  open_in_incy: "Открыть в Incy"
+  open_in_amneziavpn: "Открыть в AmneziaVPN"
   privacy_policy: "🔒 Политика конфиденциальности"
   user_agreement: "📄 Пользовательское соглашение"
   invite: "🎁 Пригласить друга"
