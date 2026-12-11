@@ -13,7 +13,6 @@ webapp:
 
 subscription:
   expiring_soon_days: 3
-  default_limit_peers: 1
 
 announce:
   interval_in_seconds: 0.05
@@ -200,8 +199,6 @@ texts:
   wireguard_config_caption_full: |-
     📄 <b>Конфиг для импорта в AmneziaVPN</b>
     <pre>{config}</pre>
-  xui_config_caption: "🔗 <b>Ваша ссылка-подписка</b>"
-  xui_config: "{caption}\n<code>{sub_url}</code>"
   howto_no_peer: |-
     ⏳ <b>Подключение ещё готовится</b>
 
