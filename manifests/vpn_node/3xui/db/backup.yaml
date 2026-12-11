@@ -1,0 +1,56 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: xui-db-backup
+  labels:
+    app: xui-db-backup
+spec:
+  schedule: "15 4 * * *"
+  timeZone: Europe/Moscow
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: xui-db-backup
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: backup
+              image: postgres:16
+              command: ["sh", "-c"]
+              args:
+                - >-
+                  set -e;
+                  file=/backups/xui-$$(date +%F).dump;
+                  pg_dump -h xui-db -U xui -d xui -Fc -f "$file.tmp";
+                  mv "$file.tmp" "$file";
+                  find /backups -name 'xui-*.dump' -mtime +13 -delete;
+                  ls -l /backups
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: node-secret
+                      key: XUI_DB_PASSWORD
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
+              volumeMounts:
+                - name: backups
+                  mountPath: /backups
+                  subPathExpr: $(POD_NAMESPACE)
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+          volumes:
+            - name: backups
+              hostPath:
+                path: /var/backups/shiro
+                type: DirectoryOrCreate
