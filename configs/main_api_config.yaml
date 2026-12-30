@@ -21,4 +21,10 @@ referral:
     cost: 0
     timedelta_in_seconds: 1209600
 
-beta_features: []
+payment_polling:
+  pending_payment_window_in_days: 1
+  chargeback_window_in_days: 540
+  export_margin_in_seconds: 600
+
+expiry_warnings:
+  before_days: [3, 1]
