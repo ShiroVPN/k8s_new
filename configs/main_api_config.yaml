@@ -7,6 +7,7 @@ subscription_options:
   - name: Одиночка
     cost: 100
     timedelta_in_seconds: 1296000
+    referral_bonus: false
 
   - name: Стабильность
     cost: 180

@@ -59,11 +59,11 @@ spec:
                   key: BACKEND_URL
             - name: CONFIG_PATH
               value: /config/config.yml
-            - name: PEERHUB_WORKER_WAIT_RESULT_TIMEOUT
+            - name: PEERHUB_TASK_CALLER_WAIT_RESULT_TIMEOUT
               valueFrom:
                 configMapKeyRef:
                   name: core-config
-                  key: PEERHUB_WORKER_WAIT_RESULT_TIMEOUT
+                  key: PEERHUB_TASK_CALLER_WAIT_RESULT_TIMEOUT
             - name: PEERHUB_LAST_SEEN_LIMIT_IN_SECONDS
               valueFrom:
                 configMapKeyRef:

@@ -20,8 +20,6 @@ patches:
                 env:
                   - name: STUB_PAYMENT
                     value: "1"
-                  - name: ADMIN_TELEGRAM_IDS
-                    value: ""
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
   - target:
@@ -40,8 +38,6 @@ patches:
                 env:
                   - name: STUB_PAYMENT
                     value: "1"
-                  - name: ADMIN_TELEGRAM_IDS
-                    value: ""
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
   - target:
@@ -60,7 +56,5 @@ patches:
                 env:
                   - name: STUB_PAYMENT
                     value: "1"
-                  - name: ADMIN_TELEGRAM_IDS
-                    value: ""
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com

@@ -22,7 +22,7 @@ spec:
           command:
             - /venv/bin/taskiq
             - worker
-            - apps.telegram_bot_notify_worker:broker
+            - apps.notifications_worker:broker
           env:
             - name: BROKER_URL
               valueFrom:
@@ -39,8 +39,6 @@ spec:
                 secretKeyRef:
                   name: env-secret
                   key: TELEGRAM_BOT_TOKEN
-            - name: API_STUB
-              value: "0"
             - name: MINI_APP_URL
               value: https://$(MINI_APP_DOMAIN)
           volumeMounts:
