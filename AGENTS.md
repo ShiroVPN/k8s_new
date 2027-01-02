@@ -70,7 +70,7 @@ and exit on a bad value.
   none, it asks for the values, writes the file and applies the Application
   `$env-vpn-node-$server_name` into `shiro-vpn-$server_name`. Commit the record;
   `run` and `forward` on other machines read this directory.
-- One peerhub per node: the 3x-ui worker. `peerhub-heartbeat` in core checks
+- One peerhub per node: the 3x-ui worker. `main-api-worker` checks
   every node each 5 minutes. A peerhub has no
   Application of its own.
 - Do not add a WireGuard peerhub back before `peerhub_wireguard_worker` moves to

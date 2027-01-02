@@ -22,5 +22,3 @@ resources:
   - main_api/scheduler/deployment.yaml
   - main_api/webhook/deployment.yaml
   - main_api/webhook/service.yaml
-  - peerhub_heartbeat/worker/deployment.yaml
-  - peerhub_heartbeat/scheduler/deployment.yaml
