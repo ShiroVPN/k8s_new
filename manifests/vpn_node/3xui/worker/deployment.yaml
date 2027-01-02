@@ -40,7 +40,7 @@ spec:
                 configMapKeyRef:
                   name: vpn-node-config
                   key: XUI_PEERHUB_ID
-            - name: COUNTRY
+            - name: SERVER_COUNTRY
               valueFrom:
                 configMapKeyRef:
                   name: vpn-node-config
@@ -50,10 +50,6 @@ spec:
                 configMapKeyRef:
                   name: vpn-node-config
                   key: SERVER_NAME
-            - name: CONNECTION_TYPE
-              value: xui
-            - name: HEARTBEAT_INTERVAL_IN_SECONDS
-              value: "60"
             - name: XUI_PANEL_BASE_PATH
               valueFrom:
                 secretKeyRef:

@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
 images:
   - name: ghcr.io/shirovpn/shiro
-    newTag: "0.3.0"
+    newTag: "0.4.0"
 patches:
   - target:
       kind: Deployment
@@ -18,10 +18,8 @@ patches:
             containers:
               - name: bot
                 env:
-                  - name: STUB_PAYMENT
+                  - name: USE_STUB_PAYMENT
                     value: "1"
-                  - name: ADMIN_TELEGRAM_IDS
-                    value: ""
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
   - target:
@@ -38,10 +36,6 @@ patches:
             containers:
               - name: bot-notify-worker
                 env:
-                  - name: STUB_PAYMENT
-                    value: "1"
-                  - name: ADMIN_TELEGRAM_IDS
-                    value: ""
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
   - target:
@@ -58,9 +52,7 @@ patches:
             containers:
               - name: bot-webapp
                 env:
-                  - name: STUB_PAYMENT
+                  - name: USE_STUB_PAYMENT
                     value: "1"
-                  - name: ADMIN_TELEGRAM_IDS
-                    value: ""
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
