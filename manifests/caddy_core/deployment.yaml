@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: caddy-core
+  labels:
+    app: caddy-core
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: caddy-core
+  template:
+    metadata:
+      labels:
+        app: caddy-core
+    spec:
+      containers:
+        - name: caddy-core
+          image: caddy:2.11.7
+          ports:
+            - containerPort: 80
+              hostPort: 80
+            - containerPort: 443
+              hostPort: 443
+          env:
+            - name: PLATEGA_ADDRESS
+              value: 116.202.184.149
+            - name: SERVER_HOST
+              value: http://node.invalid
+            - name: XUI_HOST
+              value: node.invalid
+          volumeMounts:
+            - name: caddyfile
+              mountPath: /etc/caddy/Caddyfile
+              subPath: Caddyfile
+              readOnly: true
+            - name: data
+              mountPath: /data
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+      volumes:
+        - name: caddyfile
+          configMap:
+            name: caddy-core-config
+            items:
+              - key: Caddyfile
+                path: Caddyfile
+        - name: data
+          persistentVolumeClaim:
+            claimName: caddy-core-data

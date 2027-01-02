@@ -64,3 +64,21 @@ patches:
                     value: ""
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
+  - target:
+      kind: Deployment
+      name: caddy-core
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: caddy-core
+      spec:
+        template:
+          spec:
+            containers:
+              - name: caddy-core
+                env:
+                  - name: WEBHOOK_DOMAIN
+                    value: webhook.example.com
+                  - name: MINI_APP_DOMAIN
+                    value: app.webhook.example.com
