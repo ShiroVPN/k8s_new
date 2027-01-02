@@ -94,6 +94,10 @@ and exit on a bad value.
 - `2096/tcp` is in-cluster only: the `caddy` pod reaches the subscription
   through the `xui` Service and answers it on 443. A subscription link with
   `:2096` no longer answers from outside.
+- `provision.py` sets the panel's `subDomain` to `SERVER_HOST`. Without it 3x-ui
+  puts the host of the API request into every link, so links point at `xui` and
+  `main-api-worker` marks the node unhealthy. The subscription port then answers
+  only requests whose `Host` is `SERVER_HOST`; caddy keeps that header.
 - All vpn nodes share `secrets/vpn-node.enc.yaml`. A per-node secret is a later
   change.
 
