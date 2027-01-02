@@ -102,6 +102,7 @@ def set_sub_settings(token: str) -> bool:
         "subJsonPath": base + "json/",
         "subClashPath": base + "clash/",
         "subURI": sub_uri(),
+        "subDomain": os.environ["SERVER_HOST"],
     }
     if all(settings[key] == value for key, value in wanted.items()):
         return False
