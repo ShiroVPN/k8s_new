@@ -81,10 +81,20 @@ spec:
                 secretKeyRef:
                   name: shiro-secret
                   key: PLATEGA_SECRET
+            - name: TELEGRAM_BOT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: env-secret
+                  key: TELEGRAM_BOT_TOKEN
+            - name: TELEGRAM_BOT_CONFIG_PATH
+              value: /bot-config/config.yaml
 
           volumeMounts:
             - name: config
               mountPath: /config
+              readOnly: true
+            - name: bot-config
+              mountPath: /bot-config
               readOnly: true
 
           resources:
@@ -99,3 +109,6 @@ spec:
             items:
               - key: config.yml
                 path: config.yml
+        - name: bot-config
+          configMap:
+            name: bot-config

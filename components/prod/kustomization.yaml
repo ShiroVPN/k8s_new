@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
 images:
   - name: ghcr.io/shirovpn/shiro
-    newTag: "0.4.0"
+    newTag: "0.5.0"
 patches:
   - target:
       kind: Deployment
@@ -20,22 +20,6 @@ patches:
                 env:
                   - name: USE_STUB_PAYMENT
                     value: "1"
-                  - name: MINI_APP_DOMAIN
-                    value: app.webhook.example.com
-  - target:
-      kind: Deployment
-      name: bot-notify-worker
-    patch: |-
-      apiVersion: apps/v1
-      kind: Deployment
-      metadata:
-        name: bot-notify-worker
-      spec:
-        template:
-          spec:
-            containers:
-              - name: bot-notify-worker
-                env:
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
   - target:

@@ -43,6 +43,16 @@ spec:
                 secretKeyRef:
                   name: env-secret
                   key: TELEGRAM_BOT_TOKEN
+            - name: PLATEGA_MERCHANT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: shiro-secret
+                  key: PLATEGA_MERCHANT_ID
+            - name: PLATEGA_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: shiro-secret
+                  key: PLATEGA_SECRET
             - name: MINI_APP_URL
               value: https://$(MINI_APP_DOMAIN)
             - name: WEBAPP_PORT

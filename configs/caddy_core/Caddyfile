@@ -5,7 +5,7 @@
 		remote_ip {$PLATEGA_ADDRESS}
 	}
 	handle @platega {
-		reverse_proxy main-api-webhook:8080
+		reverse_proxy bot:8080
 	}
 	handle {
 		respond 404

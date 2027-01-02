@@ -20,5 +20,3 @@ resources:
   # apps: our own code
   - main_api/worker/deployment.yaml
   - main_api/scheduler/deployment.yaml
-  - main_api/webhook/deployment.yaml
-  - main_api/webhook/service.yaml

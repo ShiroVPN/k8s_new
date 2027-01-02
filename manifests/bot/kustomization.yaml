@@ -4,4 +4,3 @@ resources:
   - bot/deployment.yaml
   - webapp/deployment.yaml
   - webapp/service.yaml
-  - notify_worker/deployment.yaml
