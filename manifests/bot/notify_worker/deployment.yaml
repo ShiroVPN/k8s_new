@@ -22,8 +22,10 @@ spec:
           command:
             - /venv/bin/taskiq
             - worker
-            - apps.telegram_bot_notify_worker:broker
+            - apps.notifications_worker:broker
           env:
+            - name: OTEL_COLLECTOR_ENDPOINT
+              value: http://otel-collector.observability.svc.cluster.local:4317
             - name: BROKER_URL
               valueFrom:
                 secretKeyRef:
@@ -39,8 +41,6 @@ spec:
                 secretKeyRef:
                   name: env-secret
                   key: TELEGRAM_BOT_TOKEN
-            - name: API_STUB
-              value: "0"
             - name: MINI_APP_URL
               value: https://$(MINI_APP_DOMAIN)
           volumeMounts:

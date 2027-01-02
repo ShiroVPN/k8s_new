@@ -30,6 +30,8 @@ spec:
             - containerPort: 8080
 
           env:
+            - name: OTEL_COLLECTOR_ENDPOINT
+              value: http://otel-collector.observability.svc.cluster.local:4317
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
@@ -47,11 +49,6 @@ spec:
                   key: BACKEND_URL
             - name: CONFIG_PATH
               value: /config/config.yml
-            - name: PEERHUB_WORKER_WAIT_RESULT_TIMEOUT
-              valueFrom:
-                configMapKeyRef:
-                  name: core-config
-                  key: PEERHUB_WORKER_WAIT_RESULT_TIMEOUT
             - name: PEERHUB_LAST_SEEN_LIMIT_IN_SECONDS
               valueFrom:
                 configMapKeyRef:

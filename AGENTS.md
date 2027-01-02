@@ -70,7 +70,8 @@ and exit on a bad value.
   none, it asks for the values, writes the file and applies the Application
   `$env-vpn-node-$server_name` into `shiro-vpn-$server_name`. Commit the record;
   `run` and `forward` on other machines read this directory.
-- One peerhub per node: the 3x-ui worker and its heartbeat. A peerhub has no
+- One peerhub per node: the 3x-ui worker. `main-api-worker` checks
+  every node each 5 minutes. A peerhub has no
   Application of its own.
 - Do not add a WireGuard peerhub back before `peerhub_wireguard_worker` moves to
   shiro v2.3.0. Its `peerhub.get_config` returns a bare string, while main_api
@@ -84,8 +85,8 @@ and exit on a bad value.
   ConfigMap map, so the patch must carry every key the pods read. The patch also
   sets `shiro.io/config-hash` on the pod template; Argo rolls the pods when a
   record value changes. `run` must not restart pods itself.
-- `vpn-node-config` holds `XUI_PEERHUB_ID`. The worker and the heartbeat keep
-  the env name `PEERHUB_ID` and read the key through `configMapKeyRef.key`. Do
+- `vpn-node-config` holds `XUI_PEERHUB_ID`. The worker keeps
+  the env name `PEERHUB_ID` and reads the key through `configMapKeyRef.key`. Do
   not split the value into a second ConfigMap.
 - The namespace comes from `spec.destination.namespace`. Do not set
   `kustomize.namespace` and do not put `namespace:` in the overlay.
