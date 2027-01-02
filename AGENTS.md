@@ -32,7 +32,7 @@ and exit on a bad value.
   `nodeSelector: kubernetes.io/hostname=<node>` and labels the Application
   `shiro-node` and `shiro-env`. It refuses to retarget an Application that is
   pinned to another node. Delete the Application to move it.
-- `core`, `bot` and `observability` exist once per env. `vpn-node` exists once
+- `core`, `bot`, `observability` and `caddy-core` exist once per env. `vpn-node` exists once
   per record.
 - Every node needs the deploy kubeconfig. `init_cluster` creates the
   `deploy-runner` ServiceAccount, a ClusterRole for `applications` and
@@ -104,6 +104,24 @@ and exit on a bad value.
   only requests whose `Host` is `SERVER_HOST`; caddy keeps that header.
 - All vpn nodes share `secrets/vpn-node.enc.yaml`. A per-node secret is a later
   change.
+
+## caddy-core
+
+- `caddy-core` is the entry of the core server: one caddy on 80/443 for the
+  webhook, the mini app and the subscriptions of the vpn node on this server.
+- The node record of that server needs `CADDY=off`. Run `vpn-node` first, then
+  `caddy-core`. Each refuses to start while the other holds 80/443. Other
+  servers keep `CADDY=on`.
+- `WEBHOOK_DOMAIN` and `MINI_APP_DOMAIN` come from `components/<env>`.
+  `SERVER_HOST` and the address of `xui` come from the node record through the
+  Application patch. Run `caddy-core` again after a change in the record.
+- Without a record, `SERVER_HOST` is `http://node.invalid`, so caddy asks for no
+  certificate.
+- `/platega/callback` answers only to `PLATEGA_ADDRESS`, the address in the
+  Platega integration guide. `main_api` also polls payments each minute.
+- The 3x-ui panel has no public route here. Use `forward`.
+- A change in `configs/caddy_core/Caddyfile` changes the ConfigMap name, and
+  the pod rolls.
 
 ## Argo CD
 
@@ -208,7 +226,7 @@ when the upstream or the host fixes the cause.
 ## CI and tests
 
 - `.github/workflows/validate.yml` builds `manifests/core`, `manifests/bot`,
-  `manifests/vpn_node` and `manifests/observability`. Overlays need the SOPS
+  `manifests/vpn_node`, `manifests/observability` and `manifests/caddy_core`. Overlays need the SOPS
   key, so CI does not build them.
 - `validate.yml` stays a `kustomize build` check. It runs no tests.
 - Unit tests live in `ShiroVPN/shiro` and run there. They start no Postgres,

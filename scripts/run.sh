@@ -9,6 +9,8 @@ usage: ./deploy.sh run --env <dev|prod> --apps <app[,app...]>
   vpn-node  deploys this machine's vpn node. vpn-nodes/<name>.env is created
             on first use and holds SERVER, SERVER_NAME, SERVER_HOST, COUNTRY
             and the xui peerhub id
+  caddy-core  serves the webhook, the mini app and the subscriptions of this
+            machine's vpn node on 80/443; the node record needs CADDY=off
 EOF
   exit 1
 }
@@ -124,8 +126,67 @@ apply_app() {
   fi
   name="$env-$app"
   guard_node "$name" "$node"
-  print_application "$name" "overlays/$app" "$namespace" "$env" "$node" |
-    k apply -f -
+  print_application "$name" "overlays/$app" "$namespace" "$env" "$node" \
+    "${4:-}" | k apply -f -
+}
+
+vpn_namespace() {
+  if [ "$1" = prod ]; then
+    printf 'shiro-vpn-%s' "$2"
+  else
+    printf 'shiro-vpn-%s-%s' "$1" "$2"
+  fi
+}
+
+guard_caddy_core() {
+  local server=$1 caddy=$2 taken
+  [ "$caddy" = on ] || return 0
+  taken=$(k -n argocd get applications -l "shiro-node=$server" -o name |
+    grep -- '-caddy-core$' || true)
+  [ -z "$taken" ] && return 0
+  echo "$taken already serves 80/443 on $server; set CADDY=off" >&2
+  exit 1
+}
+
+apply_caddy_core() {
+  local env=$1 node=$2 record values extra=""
+  local server_name server_host caddy
+  record=$(find_vpn_record "$node" "$env")
+  if [ -n "$record" ]; then
+    values=$(read_vpn_record "$record")
+    validate_vpn_record "$record" "$values"
+    IFS='|' read -r _ _ server_name server_host _ _ _ _ _ _ caddy \
+      <<<"$values"
+    [ "$caddy" = off ] || {
+      echo "$record already serves 80/443 on $node" >&2
+      echo "set CADDY=off in it and run vpn-node first" >&2
+      exit 1
+    }
+    extra=$(cat <<EOF
+        - target:
+            kind: Deployment
+            name: caddy-core
+          patch: |-
+            apiVersion: apps/v1
+            kind: Deployment
+            metadata:
+              name: caddy-core
+            spec:
+              template:
+                spec:
+                  containers:
+                    - name: caddy-core
+                      env:
+                        - name: SERVER_HOST
+                          value: "$server_host"
+                        - name: XUI_HOST
+                          value: "xui.$(vpn_namespace "$env" "$server_name").svc.cluster.local"
+EOF
+)
+  else
+    echo "no vpn node record for $node: caddy-core serves no subscriptions" >&2
+  fi
+  apply_app "$env" caddy-core "$node" "$extra"
 }
 
 find_vpn_record() {
@@ -322,6 +383,7 @@ apply_vpn_node() {
     vless_port awg_port inbound_ids verify caddy <<<"$values"
 
   guard_server_ports "$record" "$server" "$vless_port" "$awg_port" "$caddy"
+  guard_caddy_core "$server" "$caddy"
 
   k get node "$server" -o name >/dev/null || {
     echo "node $server is not in the cluster; join it first" >&2
@@ -329,11 +391,9 @@ apply_vpn_node() {
   }
 
   app="$env-vpn-node-$server_name"
+  namespace=$(vpn_namespace "$env" "$server_name")
   core_namespace=$(overlay_namespace core)
-  if [ "$env" = prod ]; then
-    namespace="shiro-vpn-$server_name"
-  else
-    namespace="shiro-vpn-$env-$server_name"
+  if [ "$env" != prod ]; then
     core_namespace="$core_namespace-$env"
   fi
   config_hash=$(printf '%s\n' "$server" "$server_name" "$server_host" \
@@ -447,6 +507,8 @@ run() {
   for app in "${app_list[@]}"; do
     if [ "$app" = vpn-node ]; then
       apply_vpn_node "$env" "$node"
+    elif [ "$app" = caddy-core ]; then
+      apply_caddy_core "$env" "$node"
     else
       [ -d "overlays/$app" ] || {
         echo "no such app: $app"

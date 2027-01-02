@@ -1,0 +1,26 @@
+{$WEBHOOK_DOMAIN} {
+	@platega {
+		method POST
+		path /platega/callback
+		remote_ip {$PLATEGA_ADDRESS}
+	}
+	handle @platega {
+		reverse_proxy main-api-webhook:8080
+	}
+	handle {
+		respond 404
+	}
+}
+
+{$MINI_APP_DOMAIN} {
+	handle /platega/* {
+		respond 404
+	}
+	handle {
+		reverse_proxy bot:8080
+	}
+}
+
+{$SERVER_HOST} {
+	reverse_proxy {$XUI_HOST}:2096
+}
