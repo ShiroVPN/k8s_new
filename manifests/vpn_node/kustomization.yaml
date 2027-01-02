@@ -11,7 +11,6 @@ resources:
   - 3xui/core/service.yaml
   - 3xui/core/deployment.yaml
   - 3xui/worker/deployment.yaml
-  - 3xui/heartbeat/deployment.yaml
 configMapGenerator:
   - name: xui-bootstrap
     files:

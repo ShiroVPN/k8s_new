@@ -6,10 +6,10 @@ observability и любое число VPN-нод. Окружение — это
 ## Что где живёт
 
 - `shiro` — postgres, rabbitmq, redis, main_api (worker, scheduler, webhook),
+  проверка нод (peerhub-heartbeat),
   bot (bot, notify-worker, webapp), dbgate, pgadmin.
 - `observability` — otel-collector, jaeger, prometheus, elasticsearch, grafana.
-- `shiro-vpn-<name>` — одна VPN-нода: caddy, 3x-ui, xui-db, воркер и heartbeat
-  3x-ui.
+- `shiro-vpn-<name>` — одна VPN-нода: caddy, 3x-ui, xui-db и воркер 3x-ui.
 
 ## Запуск
 

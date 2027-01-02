@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: peerhub-heartbeat-scheduler
+  labels:
+    app: peerhub-heartbeat-scheduler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: peerhub-heartbeat-scheduler
+  template:
+    metadata:
+      labels:
+        app: peerhub-heartbeat-scheduler
+    spec:
+      imagePullSecrets:
+        - name: ghcr
+      containers:
+        - name: peerhub-heartbeat-scheduler
+          image: ghcr.io/shirovpn/shiro:unset
+          command:
+            - /venv/bin/taskiq
+            - scheduler
+            - apps.peerhub_heartbeat:scheduler
+          env:
+            - name: OTEL_COLLECTOR_ENDPOINT
+              value: http://otel-collector.observability.svc.cluster.local:4317
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: shiro-secret
+                  key: DATABASE_URL
+            - name: BROKER_URL
+              valueFrom:
+                secretKeyRef:
+                  name: shiro-secret
+                  key: BROKER_URL
+            - name: BROKER_RESULT_BACKEND_URL
+              valueFrom:
+                secretKeyRef:
+                  name: shiro-secret
+                  key: BACKEND_URL
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
