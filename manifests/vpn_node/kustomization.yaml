@@ -6,6 +6,7 @@ resources:
   - 3xui/db/pvc.yaml
   - 3xui/db/service.yaml
   - 3xui/db/deployment.yaml
+  - 3xui/db/backup.yaml
   - 3xui/core/pvc.yaml
   - 3xui/core/service.yaml
   - 3xui/core/deployment.yaml
