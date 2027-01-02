@@ -25,16 +25,25 @@ spec:
             - apps.3xui_peerhub_worker:broker
 
           env:
+            - name: CORE_NAMESPACE
+              valueFrom:
+                configMapKeyRef:
+                  name: vpn-node-config
+                  key: CORE_NAMESPACE
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: node-secret
+                  key: RABBITMQ_PASSWORD
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: node-secret
+                  key: REDIS_PASSWORD
             - name: BROKER_URL
-              valueFrom:
-                secretKeyRef:
-                  name: node-secret
-                  key: BROKER_URL
+              value: "amqp://core:$(RABBITMQ_PASSWORD)@rabbitmq.$(CORE_NAMESPACE).svc.cluster.local:5672/"
             - name: BROKER_RESULT_BACKEND_URL
-              valueFrom:
-                secretKeyRef:
-                  name: node-secret
-                  key: BACKEND_URL
+              value: "redis://:$(REDIS_PASSWORD)@redis.$(CORE_NAMESPACE).svc.cluster.local:6379/0"
             - name: PEERHUB_ID
               valueFrom:
                 configMapKeyRef:
