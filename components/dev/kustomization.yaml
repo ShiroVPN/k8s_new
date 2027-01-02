@@ -18,7 +18,7 @@ patches:
             containers:
               - name: bot
                 env:
-                  - name: STUB_PAYMENT
+                  - name: USE_STUB_PAYMENT
                     value: "1"
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
@@ -36,8 +36,6 @@ patches:
             containers:
               - name: bot-notify-worker
                 env:
-                  - name: STUB_PAYMENT
-                    value: "1"
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
   - target:
@@ -54,7 +52,7 @@ patches:
             containers:
               - name: bot-webapp
                 env:
-                  - name: STUB_PAYMENT
+                  - name: USE_STUB_PAYMENT
                     value: "1"
                   - name: MINI_APP_DOMAIN
                     value: app.webhook.example.com
