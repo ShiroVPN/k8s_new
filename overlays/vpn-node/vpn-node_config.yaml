@@ -3,6 +3,7 @@ kind: ConfigMap
 metadata:
   name: vpn-node-config
 data:
+  CORE_NAMESPACE: "unset"
   SERVER_NAME: "unset"
   SERVER_HOST: "unset"
   COUNTRY: "unset"

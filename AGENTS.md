@@ -94,6 +94,10 @@ and exit on a bad value.
 - `2096/tcp` is in-cluster only: the `caddy` pod reaches the subscription
   through the `xui` Service and answers it on 443. A subscription link with
   `:2096` no longer answers from outside.
+- `CORE_NAMESPACE` in `vpn-node-config` picks the RabbitMQ and Redis the node
+  joins. `run.sh` derives it from `--env`. Keep only the passwords in
+  `node-secret`: the secret is shared by dev and prod, so a full URL there sends
+  a dev node to the prod core.
 - All vpn nodes share `secrets/vpn-node.enc.yaml`. A per-node secret is a later
   change.
 
