@@ -369,6 +369,7 @@ apply_vpn_node() {
   local env=$1 node=$2 record values app namespace
   local server server_name server_host country xui_id
   local vless_port awg_port inbound_ids verify config_hash extra
+  local core_namespace
 
   record=$(find_vpn_record "$node" "$env")
   if [ -z "$record" ]; then
@@ -391,9 +392,13 @@ apply_vpn_node() {
 
   app="$env-vpn-node-$server_name"
   namespace=$(vpn_namespace "$env" "$server_name")
+  core_namespace=$(overlay_namespace core)
+  if [ "$env" != prod ]; then
+    core_namespace="$core_namespace-$env"
+  fi
   config_hash=$(printf '%s\n' "$server" "$server_name" "$server_host" \
     "$country" "$xui_id" "$vless_port" "$awg_port" \
-    "$inbound_ids" "$verify" | sha256sum | cut -c1-16)
+    "$inbound_ids" "$verify" "$core_namespace" | sha256sum | cut -c1-16)
 
   extra=$(cat <<EOF
         - target:
@@ -403,6 +408,7 @@ apply_vpn_node() {
             - op: add
               path: /data
               value:
+                CORE_NAMESPACE: "$core_namespace"
                 SERVER_NAME: "$server_name"
                 SERVER_HOST: "$server_host"
                 COUNTRY: "$country"
