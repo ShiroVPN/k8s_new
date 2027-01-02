@@ -60,6 +60,19 @@ Secret `sops-age`.
 
 Порты и логины — в `AGENTS.md`, раздел «Panels».
 
+## Бэкапы
+
+CronJob `postgres-backup` (04:00 МСК) и `xui-db-backup` (04:15 МСК) делают
+`pg_dump -Fc` в `/var/backups/shiro/<namespace>/` на ноде и хранят 14 дней.
+Папка не принадлежит PVC, поэтому переживает удаление Application.
+От потери ноды не спасает: копию вне сервера снимать отдельно.
+
+```bash
+kubectl -n <namespace> create job --from=cronjob/postgres-backup backup-now
+kubectl -n <namespace> exec -i deploy/postgres -- \
+  pg_restore -U shiro -d shiro --clean --if-exists < shiro-YYYY-MM-DD.dump
+```
+
 ## Подробности
 
 `AGENTS.md` описывает требования: сеть, записи нод, `vpn-node-config`,
